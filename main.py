@@ -6,10 +6,11 @@ BACKGROUND_COLOR = "#B1DDC6"
 flashcards = {}
 current_card = {}
 try:
-    data = pd.read_csv("data/french_words.csv")
+    data = pd.read_csv("data/words_to_learn.csv")
 
 except FileNotFoundError:
-    print("No data found")
+    data = pd.read_csv("data/french_words.csv")
+    flashcards = data.to_dict(orient="records")
 else:
     flashcards = data.to_dict(orient="records")
 
